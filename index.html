@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        body {
+            background: rgb(219, 245, 255);
+        }
+
+        .balans {
+            display: flex;
+            flex-direction: column;
+            text-align: center;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+        }
+
+        #bls {
+            font-size: 20px;
+        }
+
+        input {
+            border: none;
+            border: 1px solid rgb(193, 193, 193);
+            font-size: 12px;
+
+        }
+
+        input,
+        button {
+            padding-left: 8px;
+            width: 200px;
+            height: 30px;
+            margin: 5px;
+        }
+
+        .balans button {
+            background: rgb(185, 223, 236);
+            border: none;
+            border: 1px solid rgb(118, 183, 205);
+            border-radius: 5px;
+        }
+
+        hr {
+            margin: 20px;
+        }
+
+        i {
+            color: rgb(144, 6, 6);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="balans">
+        <h2>Sadə Balans Sistemi</h2>
+        <span id="bls">Balans: 500AZN </span>
+        <input type="number" placeholder="Məbləğ" id="m">
+        <button onclick="inc()"><i class="fa-solid fa-plus"></i> Pul artır</button>
+        <button onclick="dec()"><i class="fa-solid fa-minus"></i> Pul çıxar</button>
+        <h4 id="ntc"></h4>
+
+    </div>
+    <script>
+        const m = document.getElementById('m')
+        const bls = document.getElementById('bls')
+        const ntc = document.getElementById('ntc')
+        let bl = 500
+        function dec() {
+            if (m.value > bl) {
+                ntc.innerHTML = 'Kifayət qədər məbləğ yoxdur'
+
+            }
+            else {
+                bl = bl - m.value
+                ntc.innerHTML = 'Pul çıxarıldı'
+                bls.innerHTML = `Balans: ${bl} AZN`
+            }
+        }
+        function inc() {
+            bl = bl + +m.value
+            ntc.innerHTML = 'Pul əlavə olundu'
+            bls.innerHTML = `Balans: ${bl} AZN`
+        }
+    </script>
+    <hr>
+    <div class="balans">
+        <h2>Anbar Məhsul yoxlama</h2>
+        <input type="number" placeholder="Məhsulun nömrəsini daxil edin" id="n">
+        <button onclick="yoxla()">Yoxla</button>
+        <h4 id="res"></h4>
+    </div>
+    <script>
+        const n = document.getElementById('n')
+        const res = document.getElementById('res')
+        function yoxla() {
+            if (n.value == 1) res.innerHTML = 'Bu ID-li məhsul var: Telefon'
+            else if (n.value == 2) res.innerHTML = 'Bu ID-li məhsul var: Klaviatura'
+            else if (n.value == 3) res.innerHTML = 'Bu ID-li məhsul var: Qulaqcıq'
+            else if (n.value == 4) res.innerHTML = 'Bu ID-li məhsul var: Laptop'
+            else if (n.value == 5) res.innerHTML = 'Bu ID-li məhsul var: Planşet'
+            else if (n.value == 6) res.innerHTML = 'Bu ID-li məhsul var: Tozsoran'
+            else if (n.value == 7) res.innerHTML = 'Bu ID-li məhsul var: Paltaryuyan'
+            else if (n.value == 8) res.innerHTML = 'Bu ID-li məhsul var: Divan'
+            else if (n.value == 9) res.innerHTML = 'Bu ID-li məhsul var: Şkaf'
+            else if (n.value == 10) res.innerHTML = 'Bu ID-li məhsul var: Robot'
+            else {
+                res.innerHTML = 'Belə məhsul yoxdur'
+            }
+
+        }
+    </script>
+
+
+
+</body>
+
+</html>
